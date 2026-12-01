@@ -1,0 +1,12 @@
+.links{
+  min-width: 100px;
+  background-color: #320e19;
+  text-decoration: none;
+}
+
+.other-links{
+            color: "white",
+            backgroundColor: "#393738",
+            borderRadius: "8px",
+            width: "60px",
+          }

@@ -4,20 +4,14 @@ import "./App.css";
 const Navbar = () => {
   return (
     <nav className="navbar">
-      <h1>The Dojo Blog</h1>
+      <h1 className="navbar-title">The Dojo Blog</h1>
+
       <div className="links">
-        <a style={{ width: "60px" }} href="/">
+        <a href="/" className="nav-link active">
           Home
         </a>
-        <a
-          href="/create"
-          style={{
-            color: "white",
-            backgroundColor: "#393738",
-            borderRadius: "8px",
-            width: "60px",
-          }}
-        >
+
+        <a href="/create" className="nav-link">
           New Blog
         </a>
       </div>
