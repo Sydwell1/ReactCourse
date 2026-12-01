@@ -6,12 +6,13 @@ import Home from "./Home";
 import Navbar from "./NavBar";
 import Create from "./Create";
 import BlogDetails from "./BlogDetails";
+import "./index.css";
 // import { Switch } from "react-router-dom/cjs/react-router-dom.min";
 
 function App() {
   const x = useParams();
   return (
-    <BrowserRouter>
+    <BrowserRouter className="create">
       <Navbar />
       <Routes>
         <Route exact path="/" element={<Home />} />

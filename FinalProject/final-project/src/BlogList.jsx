@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 const BlogList = ({ blogs }) => {
   return (
-    <div className="blog-list">
+    <div className="create">
       {blogs.map(
         (blog) => (
           console.log("BlogList component rendered:", blog),
