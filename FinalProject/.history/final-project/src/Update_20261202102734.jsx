@@ -1,0 +1,64 @@
+import { useParams } from "react-router";
+import useFetch from "./useFetch";
+import { useNavigate } from "react-router";
+
+const Update = () => {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const {
+    data: blog,
+    error,
+    isPending,
+  } = useFetch("http://localhost:8000/blogs/" + id);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    fetch("http://localhost:8000/blogs/" + id, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(blog),
+    }).then(() => {
+      navigate("/");
+    });
+  };
+
+  const handleDelete = () => {
+    fetch("http://localhost:8000/blogs/" + id, {
+      method: "DELETE",
+    }).then(() => {
+      navigate("/");
+    });
+  };
+
+  return (
+    <div className="create">
+      <h2>Update Blog</h2>
+      <form onSubmit={handleSubmit}>
+        <label>Blog title:</label>
+        <input
+          type="text"
+          required
+          value={blog?.title}
+          onChange={(e) => setBlog({ ...blog, title: e.target.value })}
+        />
+        <label>Blog body:</label>
+        <textarea
+          required
+          value={blog?.body}
+          onChange={(e) => setBlog({ ...blog, body: e.target.value })}
+        ></textarea>
+        <label>Blog author:</label>
+        <select
+          value={blog?.author}
+          onChange={(e) => setBlog({ ...blog, author: e.target.value })}
+        >
+          <option value="mario">mario</option>
+          <option value="yoshi">yoshi</option>
+        </select>
+        <button>Update Blog</button>
+      </form>
+    </div>
+  );
+};
+
+export default Update;

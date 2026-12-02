@@ -119,3 +119,13 @@ body {
   max-width: 600px;
   margin: 0 auto;
 }
+
+.btn {
+  background: #f1356d;
+  color: #fff;
+  border: 0;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 10px;
+}

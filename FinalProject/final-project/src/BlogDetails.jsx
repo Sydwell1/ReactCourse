@@ -1,6 +1,8 @@
 import { useParams } from "react-router";
 import useFetch from "./useFetch";
 import { useNavigate } from "react-router";
+import Update from "./Update";
+import "./index.css";
 
 const BlogDetails = () => {
   const navigate = useNavigate();
@@ -11,12 +13,20 @@ const BlogDetails = () => {
     isPending,
   } = useFetch("http://localhost:8000/blogs/" + id);
 
-  const handleClick = () => {
+  const handleUpdate = () => {
+    navigate("/update/" + id);
+  };
+
+  const handleDelete = () => {
     fetch("http://localhost:8000/blogs/" + id, {
       method: "DELETE",
     }).then(() => {
       navigate("/");
     });
+  };
+
+  const handleBack = () => {
+    navigate(-1); // Navigate back to the previous page
   };
 
   return (
@@ -31,7 +41,15 @@ const BlogDetails = () => {
           <h2>{blog.title}</h2>
           <p>Written by {blog.author}</p>
           <div>{blog.body}</div>
-          <button onClick={handleClick}>Delete</button>
+          <button className="btn" onClick={handleDelete}>
+            Delete
+          </button>
+          <button className="btn" onClick={handleUpdate}>
+            Update
+          </button>
+          <button className="btn" onClick={handleBack}>
+            Back
+          </button>
         </article>
       )}
     </div>
