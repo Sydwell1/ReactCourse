@@ -20,8 +20,19 @@ const Update = () => {
     }
   }, [api_blog]);
 
+  const confirm = (message) => {
+    return window.confirm(message);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const confirmed = confirm("Are you sure you want to update this blog?");
+
+    if (!confirmed) {
+      return;
+    }
+
     fetch("http://localhost:8000/blogs/" + id, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },

@@ -25,7 +25,17 @@ const BlogDetails = () => {
     navigate("/update/" + id);
   };
 
+  const confirm = (message) => {
+    return window.confirm(message);
+  };
+
   const handleDelete = () => {
+    const confirmed = confirm("Are you sure you want to delete this blog?");
+
+    if (!confirmed) {
+      return;
+    }
+
     fetch("http://localhost:8000/blogs/" + id, {
       method: "DELETE",
     }).then(() => {
