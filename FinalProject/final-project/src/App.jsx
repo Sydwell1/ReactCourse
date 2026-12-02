@@ -9,7 +9,6 @@ import BlogDetails from "./BlogDetails";
 import "./index.css";
 import NotFound from "./NotFound";
 import Update from "./Update";
-// import { Switch } from "react-router-dom/cjs/react-router-dom.min";
 
 function App() {
   const x = useParams();

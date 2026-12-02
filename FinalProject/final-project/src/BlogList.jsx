@@ -1,27 +1,41 @@
 import { Link } from "react-router";
 import React from "react";
+import "./index.css";
 
 const BlogList = ({ blogs }) => {
   const [searchTerm, setSearchTerm] = React.useState("");
+  const [filteredBlogs, setFilteredBlogs] = React.useState(blogs);
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
   };
 
-  const filteredBlogs = blogs.filter(
-    (blog) =>
-      blog.title.toLowerCase().includes(searchTerm) ||
-      blog.body.toLowerCase().includes(searchTerm) ||
-      blog.author.toLowerCase().includes(searchTerm),
-  );
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // You can perform any additional actions on form submission if needed
+    const filteredBlogs = blogs.filter(
+      (blog) =>
+        blog.title.toLowerCase().includes(searchTerm) ||
+        blog.body.toLowerCase().includes(searchTerm) ||
+        blog.author.toLowerCase().includes(searchTerm),
+    );
+    setFilteredBlogs(filteredBlogs);
+  };
 
   return (
     <div className="create">
-      <input
-        type="text"
-        placeholder="Search blogs..."
-        onChange={handleSearch}
-      />
+      <form onSubmit={handleSubmit} className="search-form">
+        <input
+          type="text"
+          placeholder="Search blogs..."
+          value={searchTerm}
+          onChange={handleSearch}
+        />
+        <button type="submit" onClick={handleSubmit}>
+          Search
+        </button>
+      </form>
+
       {filteredBlogs.map(
         (blog) => (
           console.log("BlogList component rendered:", blog),
