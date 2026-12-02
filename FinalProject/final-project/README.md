@@ -8,3 +8,7 @@ CUSTOM FEATURES:
 2. Search Blog List
    - User is able to search the Blog list
    - Search is live, search is submitted at a click of abutton
+
+3. Like a Blog
+   -User is able to like a Blog
+   - Blog likes are displayed on the blog list (home) and inside the blog view page

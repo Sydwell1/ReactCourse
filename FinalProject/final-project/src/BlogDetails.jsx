@@ -3,7 +3,7 @@ import useFetch from "./useFetch";
 import { useNavigate } from "react-router";
 import Update from "./Update";
 import "./index.css";
-
+import React from "react";
 const BlogDetails = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -12,6 +12,14 @@ const BlogDetails = () => {
     error,
     isPending,
   } = useFetch("http://localhost:8000/blogs/" + id);
+
+  const [api_blog, setApiBlog] = React.useState(null);
+
+  React.useEffect(() => {
+    if (blog) {
+      setApiBlog(blog);
+    }
+  }, [blog]);
 
   const handleUpdate = () => {
     navigate("/update/" + id);
@@ -22,6 +30,19 @@ const BlogDetails = () => {
       method: "DELETE",
     }).then(() => {
       navigate("/");
+    });
+  };
+
+  const handleLike = () => {
+    setApiBlog((api_blog) => ({
+      ...api_blog,
+      likes: api_blog.likes + 1,
+    }));
+
+    fetch("http://localhost:8000/blogs/" + id, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(api_blog),
     });
   };
 
@@ -36,11 +57,17 @@ const BlogDetails = () => {
 
       {error && <div>{error}</div>}
 
-      {blog && (
+      {api_blog && (
         <article>
-          <h2>{blog.title}</h2>
-          <p>Written by {blog.author}</p>
-          <div>{blog.body}</div>
+          <h2>{api_blog.title}</h2>
+          <h5>{api_blog ? api_blog.likes : null} Likes</h5>
+          <div>
+            <button className="btn" onClick={handleLike}>
+              Like
+            </button>
+          </div>
+          <p>Written by {api_blog.author}</p>
+          <div>{api_blog.body}</div>
           <button className="btn" onClick={handleDelete}>
             Delete
           </button>

@@ -36,19 +36,15 @@ const BlogList = ({ blogs }) => {
         </button>
       </form>
 
-      {filteredBlogs.map(
-        (blog) => (
-          console.log("BlogList component rendered:", blog),
-          (
-            <div className="blog-preview" key={blog.id}>
-              <Link to={`/blogs/${blog.id}`}>
-                <h2>{blog.title}</h2>
-                <p>Written by {blog.author}</p>
-              </Link>
-            </div>
-          )
-        ),
-      )}
+      {filteredBlogs.map((blog) => (
+        <div className="blog-preview" key={blog.id}>
+          <Link to={`/blogs/${blog.id}`}>
+            <h2>{blog.title}</h2>
+            <p>Written by {blog.author}</p>
+            <p>Likes: {blog.likes}</p>
+          </Link>
+        </div>
+      ))}
     </div>
   );
 };
