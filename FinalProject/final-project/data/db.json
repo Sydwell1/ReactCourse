@@ -17,18 +17,6 @@
       "body": "test b",
       "author": "mario",
       "id": "lRsSyhhj0os"
-    },
-    {
-      "title": "Test2",
-      "body": "test 2 body",
-      "author": "yoshi",
-      "id": "llBiVQo0Y4s"
-    },
-    {
-      "title": "test 4",
-      "body": "test 4 body",
-      "author": "yoshi",
-      "id": "W4jPZHlj8Tc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

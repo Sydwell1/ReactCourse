@@ -7,6 +7,7 @@ import Navbar from "./NavBar";
 import Create from "./Create";
 import BlogDetails from "./BlogDetails";
 import "./index.css";
+import NotFound from "./NotFound";
 // import { Switch } from "react-router-dom/cjs/react-router-dom.min";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route exact path="/" element={<Home />} />
         <Route path="/create" element={<Create />} />
         <Route path="/blogs/:id" element={<BlogDetails />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
